@@ -1,0 +1,16 @@
+# Partition table matching the ESP32_V3 clicker arm's existing 4 MB flash.
+# Captured from the device partition table (boot log / flash dump):
+#   nvs       0x9000  0x5000
+#   otadata   0xE000  0x2000
+#   app0      0x10000 0x1E0000
+#   app1      0x1F0000 0x1E0000
+#   spiffs    0x3D0000 0x30000
+#
+# Keep this layout when updating app0 so existing NVS/GRBL settings and
+# OTA slots remain compatible.
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x5000,
+otadata,  data, ota,     0xE000,   0x2000,
+app0,     app,  ota_0,   0x10000,  0x1E0000,
+app1,     app,  ota_1,   0x1F0000, 0x1E0000,
+spiffs,   data, spiffs,  0x3D0000, 0x30000,
